@@ -12,13 +12,13 @@ import java.lang.reflect.Member;
 import java.util.EnumSet;
 import java.util.Properties;
 
-public class EmbeddedableSequenceGenerator implements IdentifierGenerator {
+public class EmbeddedSequenceGenerator implements IdentifierGenerator {
 
     private final SequenceStyleGenerator delegate;
 
-    public EmbeddedableSequenceGenerator(EmbeddedableSequence config,
-                                         Member idMember,
-                                         GeneratorCreationContext context) {
+    public EmbeddedSequenceGenerator(EmbeddableSequence config,
+                                     Member idMember,
+                                     GeneratorCreationContext context) {
 
         Properties props = new Properties();
         props.setProperty(SequenceStyleGenerator.SEQUENCE_PARAM, config.sequenceName());

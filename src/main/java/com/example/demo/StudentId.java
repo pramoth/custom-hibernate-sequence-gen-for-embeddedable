@@ -8,7 +8,7 @@ import java.util.Objects;
 @Embeddable
 public class StudentId implements Serializable {
 
-    @EmbeddedableSequence(sequenceName = "STUDENT_ID_SEQ", allocationSize = 50)
+    @EmbeddableSequence(sequenceName = "STUDENT_ID_SEQ", allocationSize = 50)
     @Column(name = "ID")
     private Long id;
 

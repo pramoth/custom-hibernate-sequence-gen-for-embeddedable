@@ -1,4 +1,7 @@
 package com.example.demo;
 
-public class StudentRepo {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+// Clean — ID type is StudentId, not Long
+public interface StudentRepo extends JpaRepository<Student, StudentId> {
 }

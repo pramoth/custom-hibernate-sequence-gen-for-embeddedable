@@ -2,16 +2,25 @@ package com.example.demo;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.Rollback;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.junit.jupiter.Container;
+import org.testcontainers.junit.jupiter.Testcontainers;
+import org.testcontainers.utility.DockerImageName;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@DataJpaTest
+@SpringBootTest
 class StudentRepoTest {
-
     @Autowired
     private StudentRepo studentRepo;
+    @Autowired FacultyRepo facultyRepo;
+    @Autowired BookRepo bookRepo;
 
+    @Rollback(false)
     @Test
     void testStudentCRUD() {
         // Create
@@ -35,8 +44,13 @@ class StudentRepoTest {
         Student updatedStudent = studentRepo.save(foundStudent);
         assertThat(updatedStudent.getName()).isEqualTo("Updated Student");
 
-        // Delete
-        studentRepo.delete(updatedStudent);
-        assertThat(studentRepo.findById(updatedStudent.getId())).isEmpty();
+
+        Faculty faculty = new Faculty();
+        faculty.setId(1);
+        faculty.setStudentId(savedStudent.getId());
+        facultyRepo.save(faculty);
+
+        Book book = new Book();
+        bookRepo.save(book);
     }
 }

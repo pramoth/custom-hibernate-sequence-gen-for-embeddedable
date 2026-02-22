@@ -1,4 +1,6 @@
 package com.example.demo;
 
-public interface FacultyRepo {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface FacultyRepo extends JpaRepository<Faculty, Integer> {
 }
